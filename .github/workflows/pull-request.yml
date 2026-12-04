@@ -14,4 +14,4 @@ jobs:
       contents: read
       pull-requests: write
       security-events: write # zizmor's SARIF upload
-    uses: thomas-lg-lab/.github/.github/workflows/pr-conventions.yml@35e66e4e8cf3abc1ca49e81e43543c077b64ff64 # v2.5.0
+    uses: thomas-lg-lab/.github/.github/workflows/pr-conventions.yml@24bb18914c5754c378c29d42dae45dac25eadc60 # v2.6.1
