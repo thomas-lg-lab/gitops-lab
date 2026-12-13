@@ -1,0 +1,56 @@
+# Overlay of pinata, written by scripts/new-app.sh. Renovate updates the digest.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: pinata-lab
+namePrefix: pinata-
+labels:
+  - pairs:
+      app.kubernetes.io/name: pinata
+      lab: "true"
+    includeSelectors: true
+    includeTemplates: true
+resources:
+  - ../../base
+generators:
+  - secret-generator.yaml
+images:
+  - name: app
+    newName: ghcr.io/thomas-lg-lab/pinata
+    newTag: edge@sha256:ba0799a52d1c91edfe8a63cb94a97e23bdf89fc0e6ec97f8e6eee7c68fc04490
+patches:
+  - target:
+      kind: Deployment
+      name: lab
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: lab
+      spec:
+        template:
+          spec:
+            containers:
+              - name: app
+                env:
+                  - name: LAB_PUBLIC_URL
+                    valueFrom:
+                      configMapKeyRef:
+                        name: lab-settings
+                        key: public-url
+                  - name: LAB_OIDC_ISSUER
+                    valueFrom:
+                      configMapKeyRef:
+                        name: lab-settings
+                        key: oidc-issuer
+                  - name: APP_URL
+                    value: '$(LAB_PUBLIC_URL)'
+                  - name: TRUSTED_IP_HEADER
+                    value: 'X-Real-IP'
+                  - name: OIDC_ISSUER
+                    value: '$(LAB_OIDC_ISSUER)'
+                  - name: OIDC_CLIENT_ID_FILE
+                    value: '/secrets/oidc-client-id'
+                  - name: OIDC_CLIENT_SECRET_FILE
+                    value: '/secrets/oidc-client-secret'
+                  - name: ORGANIZER_EMAILS_FILE
+                    value: '/secrets/organizer-emails'
