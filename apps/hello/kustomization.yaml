@@ -16,4 +16,4 @@ generators:
 images:
   - name: app
     newName: ghcr.io/thomas-lg-lab/hello
-    newTag: edge@sha256:40abc4a5d19f1496124ac01363254aa8f927242d38eedb4003d42178ba831fb2
+    newTag: edge@sha256:28df3339f867c97ac2419f2f89e380f5111493d497cc0a54c4a943c2a097a56e
