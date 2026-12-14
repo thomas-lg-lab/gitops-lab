@@ -54,6 +54,5 @@ patches:
                     value: '/secrets/oidc-client-secret'
                   - name: ORGANIZER_EMAILS_FILE
                     value: '/secrets/organizer-emails'
-                  # A password login next to SSO, for a demo organizer account (listed in organizer-emails).
                   - name: PARTY_PASSWORD_LOGIN
                     value: '1'
