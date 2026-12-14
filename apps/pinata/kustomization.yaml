@@ -16,7 +16,7 @@ generators:
 images:
   - name: app
     newName: ghcr.io/thomas-lg-lab/pinata
-    newTag: edge@sha256:3d1fa29262e66c4e17cc6ce6665e71888ffcf1ba3c728c0bbcd25f526d70cb2d
+    newTag: edge@sha256:d5a838931bdfd4deffb8cc91a6fb9b8f50186636781c2ff2e7ca27d35a1787c0
 patches:
   - target:
       kind: Deployment
