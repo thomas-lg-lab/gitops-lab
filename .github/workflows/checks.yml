@@ -29,3 +29,8 @@ jobs:
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       - name: Render, validate and check the policies
         run: sh scripts/check.sh
+      # The gate of Renovate's digest auto-merge: an image pushed from a branch other than main never reaches the lab.
+      - name: Image provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: sh scripts/check-images.sh
