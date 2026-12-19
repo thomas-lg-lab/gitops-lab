@@ -11,7 +11,7 @@ deployment.
 | `base/` | the one deployment shape of a lab app (Deployment, Service, PVC) |
 | `database/` | the one database shape of a lab app that needs one (a single-instance PostgreSQL `Cluster`) |
 | `apps/<app>/` | one overlay per app, written by `scripts/new-app.sh` |
-| `scripts/` | `new-app.sh` and its `templates/`, `check.sh` (what CI runs) and its helpers (`check-app.sh`: an app's folder is what `new-app.sh` writes; `check-overlay.py`; `check-policy-tests.py`), `install-tools.sh` (pinned validation tools) |
+| `scripts/` | `new-app.sh` and its `templates/`, `check.sh` (what CI runs) and its helpers (`check-app.sh`: an app's folder is what `new-app.sh` writes; `check-overlay.py`; `check-policy-tests.py`), `install-tools.sh` (pinned validation tools), `check-images.sh` (every app's image digest has a build provenance attestation from its repository's `main`; needs the network and `gh`) |
 | `tests/` | policy fixtures (as anyone, as Argo CD, as the PostgreSQL operator), an overlay with a database rendered by CI, and the CI stand-in for KSOPS |
 
 ## Runtime contract of a lab app
