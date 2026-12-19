@@ -492,7 +492,7 @@ metadata:
   namespace: hello-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -511,7 +511,7 @@ metadata:
   namespace: dbdefault-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
     resizeInUseVolumes: true
@@ -598,7 +598,7 @@ spec:
         - ALL
   containers:
   - name: postgres
-    image: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+    image: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
     readinessProbe:
       httpGet:
         path: /readyz
@@ -655,7 +655,7 @@ spec:
         - ALL
   containers:
   - name: postgres
-    image: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+    image: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
     readinessProbe:
       httpGet:
         path: /readyz
@@ -1079,7 +1079,7 @@ metadata:
   namespace: dbtwo-lab
 spec:
   instances: 2
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -1096,7 +1096,7 @@ metadata:
   namespace: dbbig-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 5Gi
   resources:
@@ -1113,7 +1113,7 @@ metadata:
   namespace: dbmem-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -1147,7 +1147,24 @@ metadata:
   namespace: dbtag-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie
+  storage:
+    size: 1Gi
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      memory: 512Mi
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: dbmajor-lab
+  namespace: dbmajor-lab
+spec:
+  instances: 1
+  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -1182,7 +1199,7 @@ metadata:
     cnpg.io/podPatch: '[{"op":"add","path":"/spec/hostNetwork","value":true}]'
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -1201,7 +1218,7 @@ metadata:
     cnpg.io/validation: disabled
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -1220,7 +1237,7 @@ metadata:
     cnpg.io/cluster: other
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -1237,7 +1254,7 @@ metadata:
   namespace: dbsuper-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -1255,7 +1272,7 @@ metadata:
   namespace: dbsql-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -1278,7 +1295,7 @@ metadata:
   namespace: dbowner-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -1299,7 +1316,7 @@ metadata:
   namespace: dbrecovery-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -1319,7 +1336,7 @@ metadata:
   namespace: dbmanaged-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -1345,7 +1362,7 @@ metadata:
   namespace: dbhba-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -1365,7 +1382,7 @@ metadata:
   namespace: dbmeta-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -1385,7 +1402,7 @@ metadata:
   namespace: dbqueries-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -1406,7 +1423,7 @@ metadata:
   namespace: dbqsecret-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -1427,7 +1444,7 @@ metadata:
   namespace: dbnode-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -1447,7 +1464,7 @@ metadata:
   namespace: dbuid-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -1466,7 +1483,7 @@ metadata:
   namespace: dbclass-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
     storageClass: other
@@ -1484,7 +1501,7 @@ metadata:
   namespace: dbplugin-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -1503,7 +1520,7 @@ metadata:
   namespace: dbenv-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -1523,7 +1540,7 @@ metadata:
   namespace: dbexternal-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -1542,7 +1559,7 @@ metadata:
   namespace: dbname-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2056,7 +2073,7 @@ metadata:
     kubectl.kubernetes.io/last-applied-configuration: '{}'
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2075,7 +2092,7 @@ metadata:
     kubectl.kubernetes.io/restartedAt: '2026-01-01T00:00:00Z'
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2093,7 +2110,7 @@ metadata:
   namespace: dbuidonly-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2111,7 +2128,7 @@ metadata:
   namespace: dbgidonly-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2129,7 +2146,7 @@ metadata:
   namespace: dbdbname-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2150,7 +2167,7 @@ metadata:
   namespace: dbpodmon-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2169,7 +2186,7 @@ metadata:
   namespace: dbnoreq-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2183,7 +2200,7 @@ metadata:
   namespace: dbk-certificates-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2202,7 +2219,7 @@ metadata:
   namespace: dbk-superusersecret-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2221,7 +2238,7 @@ metadata:
   namespace: dbk-serviceaccounttemplate-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2242,7 +2259,7 @@ metadata:
   namespace: dbk-imagecatalogref-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2253,7 +2270,7 @@ spec:
       memory: 512Mi
   imageCatalogRef:
     name: x
-    major: 18
+    major: 19
 ---
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
@@ -2262,7 +2279,7 @@ metadata:
   namespace: dbk-backup-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2282,7 +2299,7 @@ metadata:
   namespace: dbk-envfrom-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2302,7 +2319,7 @@ metadata:
   namespace: dbk-securitycontext-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2321,7 +2338,7 @@ metadata:
   namespace: dbk-podsecuritycontext-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2340,7 +2357,7 @@ metadata:
   namespace: dbk-seccompprofile-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2359,7 +2376,7 @@ metadata:
   namespace: dbk-imagepullsecrets-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2378,7 +2395,7 @@ metadata:
   namespace: dbk-projectedvolumetemplate-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2397,7 +2414,7 @@ metadata:
   namespace: dbk-walstorage-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2416,7 +2433,7 @@ metadata:
   namespace: dbk-tablespaces-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2437,7 +2454,7 @@ metadata:
   namespace: dbk-ephemeralvolumesource-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2455,7 +2472,7 @@ metadata:
   namespace: dbk-priorityclassname-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2473,7 +2490,7 @@ metadata:
   namespace: dbk-schedulername-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2491,7 +2508,7 @@ metadata:
   namespace: dbk-topologyspreadconstraints-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2509,7 +2526,7 @@ metadata:
   namespace: dbk-replica-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2529,7 +2546,7 @@ metadata:
   namespace: dbn-pvctemplate-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
     pvcTemplate:
@@ -2548,7 +2565,7 @@ metadata:
   namespace: dbn-nodeselector-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2568,7 +2585,7 @@ metadata:
   namespace: dbn-basebackup-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2588,7 +2605,7 @@ metadata:
   namespace: dbn-import-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2613,7 +2630,7 @@ metadata:
   namespace: dbn-initsecret-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2634,7 +2651,7 @@ metadata:
   namespace: dbn-initoptions-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2655,7 +2672,7 @@ metadata:
   namespace: dbn-ldap-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2675,7 +2692,7 @@ metadata:
   namespace: dbn-preload-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2695,7 +2712,7 @@ metadata:
   namespace: dbn-extensions-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2717,7 +2734,7 @@ metadata:
   namespace: dbn-pgident-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
@@ -2737,7 +2754,7 @@ metadata:
   namespace: dbn-montls-lab
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   storage:
     size: 1Gi
   resources:
