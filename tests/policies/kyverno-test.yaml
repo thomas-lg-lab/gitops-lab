@@ -332,6 +332,12 @@ results:
   rule: postgresql-image-by-digest
   kind: Cluster
   resources:
+  - dbmajor-lab/dbmajor-lab
+  result: fail
+- policy: lab-databases
+  rule: postgresql-image-by-digest
+  kind: Cluster
+  resources:
   - dbnoimage-lab/dbnoimage-lab
   result: fail
 - policy: lab-databases

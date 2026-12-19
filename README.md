@@ -22,7 +22,7 @@ under `/secrets` (read-only), non-root with a read-only root filesystem. The app
 `<app>-lab`; the platform gives it its Ingress `<app>-lab.<domain>`.
 
 **With a database.** An app may have one PostgreSQL database, in the app's namespace: a `Cluster` named
-`<app>-lab` that the CloudNativePG operator runs (one instance, PostgreSQL 18 with pgvector, 1Gi). The operator
+`<app>-lab` that the CloudNativePG operator runs (one instance, PostgreSQL 19 with pgvector, 1Gi). The operator
 writes the connection secret there and the app reads the connection string as the file `/secrets/database-url`;
 the password is never in this repository, and the file follows it when it changes (an app that reads the file
 again picks it up without a restart). The app must start, and answer `/healthz`, before its database is
