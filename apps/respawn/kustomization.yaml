@@ -17,7 +17,7 @@ generators:
 images:
   - name: app
     newName: ghcr.io/thomas-lg-lab/respawn
-    newTag: edge@sha256:edfefbf6738a22e369abb50304e9708ae60ab69b9bca9d2e2f0fdf401fbe208c
+    newTag: edge@sha256:8558d568def5c81d739bba77a7d50fe8432a042db546dc57958f4c1e14c13348
 patches:
   - target:
       kind: Deployment
